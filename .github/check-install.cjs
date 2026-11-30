@@ -79,6 +79,7 @@ async function main() {
     await page.locator('#admin-sidebar').waitFor();
     assert.equal((await (await api.get('/api/session')).json()).role, 'admin');
 
+    if (process.env.CHECK_RESTART !== '1') await require('./check-motion.cjs')(page);
     const before = await (await api.get('/api/admin/backups')).json();
     assert.equal(before.encryption.ready, true);
     if (process.env.CHECK_RESTART === '1') {
