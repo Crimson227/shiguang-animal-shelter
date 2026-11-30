@@ -153,3 +153,16 @@ input:not([type='checkbox']), select, textarea { transition: border-color 140ms 
 .c-editorial .shelter-species button.selected { font-weight:700; text-decoration:underline; text-underline-offset:4px }
 
 .shelter-filter-drop { display:block; margin-left:18px; width:28px; height:28px; border-radius:50%; background:#e6ab60 }
+
+.metal-fx-fallback .shelter-apply-seal { position: relative }
+.metal-fx-fallback .shelter-apply-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(#945922, #fff3ba, #a66628, #ffe39c, #945922);
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+  animation: shelter-metal-glint 2.4s linear infinite;
+}
+@keyframes shelter-metal-glint { to { transform: rotate(1turn) } }

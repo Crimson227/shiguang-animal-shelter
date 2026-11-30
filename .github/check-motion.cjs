@@ -35,7 +35,7 @@ module.exports = async function checkMotion(page) {
     await seal.scrollIntoViewIfNeeded();
     await seal.hover();
     console.log('MOTION metal fallback', await page.locator('[data-metal-fx-unsupported]').count());
-    await movingFrames(page, seal, 'Metal ring');
+    await movingFrames(page, page.locator('.public-animal-action :is(.metal-fx-root, .metal-fx-fallback)'), 'Metal ring');
   });
 
   await check('Gallery wave', async () => {
