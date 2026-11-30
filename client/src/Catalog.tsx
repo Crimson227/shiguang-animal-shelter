@@ -1,3 +1,5 @@
+import { WaitOrb } from './WaitOrb'
+import { Liquid } from 'liquid-gooey'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
@@ -107,13 +109,16 @@ function CatalogView({ role = null, returningFromAnimal = false }: { role?: Cata
         </div>
       </div>
       <div className="catalog-filterrow">
-        <div className="catalog-chips" aria-label="按动物种类筛选">{[['all','全部'],['Canine','犬'],['Feline','猫']].map(([value,label]) => <button type="button" key={value} className={species === value ? 'selected' : ''} aria-pressed={species === value} onClick={() => updateFilters({species:value,page:'1'})}>{label}{species === value && <motion.span className="catalog-chip-indicator" layoutId="catalog-chip-indicator" transition={{ duration: reduced ? 0 : .24, ease: [.77, 0, .175, 1] }} />}</button>)}</div>
+        <div className="catalog-chips shelter-species" aria-label="按动物种类筛选">
+          {!reduced && <div className="shelter-filter-track" aria-hidden="true"><Liquid fill="#edd8b5"><Liquid.Item effect="move" x={Math.max(0, ['all','Canine','Feline'].indexOf(species)) * 52} y={0}><span className="shelter-filter-pill" /></Liquid.Item></Liquid></div>}
+          {[['all','全部'],['Canine','犬'],['Feline','猫']].map(([value,label]) => <button key={value} type="button" className={species === value ? 'selected' : ''} aria-pressed={species === value} onClick={() => updateFilters({species:value,page:'1'})}>{label}</button>)}
+        </div>
         <select aria-label="筛选体型" value={size} onChange={event => updateFilters({size:event.target.value,page:'1'})}><option value="all">所有体型</option><option value="小型">小型</option><option value="中型">中型</option><option value="大型">大型</option></select>
       </div>
       <div className={`catalog-progress ${loading && hasLoaded ? 'is-active' : ''}`} aria-hidden="true"><span /></div>
       {loading && hasLoaded && <span className="sr-only" role="status">正在更新筛选结果</span>}
       {error && <div className="error-box catalog-error" role="alert"><span>{error}</span><button type="button" onClick={retry}>重新加载</button></div>}
-      {!hasLoaded && !error && <div className="loading-panel">正在加载动物…</div>}
+      {!hasLoaded && !error && <div className="loading-panel"><WaitOrb />正在加载动物…</div>}
       {hasLoaded && !error && <div className="catalog-grid"><AnimatePresence mode="popLayout" initial>
         {catalog.items.map((animal, index) => <motion.article
           className="animal-card" key={String(animal.animalID)} layout={reduced ? false : "position"}
