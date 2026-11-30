@@ -26,7 +26,7 @@ export function SaveAnimal({id,name}:{id:number;name:string}){
   const [flash, setFlash] = useState(false)
   useEffect(() => {
     if (!flash) return
-    const timeout = window.setTimeout(() => setFlash(false), 1400)
+    const timeout = window.setTimeout(() => setFlash(false), 2200)
     return () => window.clearTimeout(timeout)
   }, [flash])
   return <button className="save-animal" type="button" aria-pressed={saved} disabled={full} aria-label={full?'心仪名单已满，请先移出其他动物':`${saved?'移出心仪名单':'加入心仪名单'}：${name}`} onClick={()=>{ setFlash(!saved); toggle(id) }}>{flash && saved && !reduced && <span className="shelter-save-flash" aria-hidden="true"><BorderBeam size="sm" theme="light" colorVariant="sunset" duration={1.4}><span className="shelter-beam-surface" /></BorderBeam></span>}<Heart size={18} weight={saved?'fill':'regular'}/>{saved?'已心仪':full?'名单已满':'心仪'}</button>

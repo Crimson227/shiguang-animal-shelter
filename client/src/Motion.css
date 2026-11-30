@@ -142,7 +142,7 @@ input:not([type='checkbox']), select, textarea { transition: border-color 140ms 
 .shelter-orb { display:inline-flex; vertical-align:middle; margin-inline-end:.5em; pointer-events:none }
 .shelter-assistant-cat { display:inline-flex; pointer-events:none }
 .save-animal { position:relative }
-.shelter-save-flash, .shelter-save-flash > *, .shelter-beam-surface { position:absolute !important; inset:0; display:block; pointer-events:none }
+.shelter-save-flash, .shelter-save-flash > [data-beam], .shelter-beam-surface { position:absolute !important; inset:0; display:block; pointer-events:none }
 .shelter-apply-seal { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#833425 }
 .c-editorial .catalog-chips.shelter-species { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,64px); gap:0 }
 .c-editorial .shelter-species button { z-index:1; min-height:44px; padding:8px 0 }

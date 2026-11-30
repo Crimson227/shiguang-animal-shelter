@@ -2,11 +2,19 @@ const assert = require('node:assert/strict');
 
 async function movingFrames(page, target, name, samples = 5) {
   const frames = new Set();
-  for (let i = 0; i < samples; i++) {
-    const image = await target.screenshot({ timeout: 3000 });
-    frames.add(image.toString('base64'));
-    await page.waitForTimeout(90);
-  }
+  await target.waitFor({ state: 'visible' });
+  const clip = await target.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return { x: box.left + scrollX, y: box.top + scrollY, width: box.width, height: box.height, scale: 1 };
+  });
+  const session = await page.context().newCDPSession(page);
+  try {
+    for (let i = 0; i < samples; i++) {
+      const { data } = await session.send('Page.captureScreenshot', { clip, captureBeyondViewport: true });
+      frames.add(data);
+      await page.waitForTimeout(90);
+    }
+  } finally { await session.detach(); }
   console.log('MOTION', name, frames.size + '/' + samples + ' distinct screenshots');
   assert.ok(frames.size > 1, name + ' stayed visually static');
 }
@@ -22,17 +30,11 @@ module.exports = async function checkMotion(page) {
     const save = page.locator('.save-animal[aria-pressed="false"]').first();
     const name = await save.getAttribute('aria-label');
     await save.scrollIntoViewIfNeeded();
-    const clip = await save.boundingBox();
     await save.click();
     const flash = page.locator('.shelter-save-flash');
     await flash.waitFor({ state: 'attached' });
-    const frames = new Set();
-    for (let i = 0; i < 3; i++) {
-      frames.add((await page.screenshot({ clip })).toString('base64'));
-      await page.waitForTimeout(80);
-    }
-    console.log('MOTION Border beam', frames.size + '/3 distinct screenshots');
-    assert.ok(frames.size > 1, 'Border beam stayed visually static');
+    assert.equal(await flash.locator('style').isVisible(), false);
+    await movingFrames(page, flash.locator('[data-beam]'), 'Border beam', 3);
     await page.locator('.shelter-save-flash').waitFor({ state: 'detached' });
     assert.ok(name);
   });
