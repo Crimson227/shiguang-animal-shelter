@@ -55,7 +55,7 @@ async function main() {
     await page.waitForURL(new URL(href, baseURL).href);
     const title = page.locator('h1').filter({ hasText: animal.animalName });
     await title.waitFor();
-    assert.equal((await title.textContent()).trim(), animal.animalName + '。');
+    assert.equal((await title.textContent()).trim(), animal.animalName);
     await page.locator('.shelter-apply-seal').waitFor();
     const thumbs = page.locator('.gallery-thumbs button');
     if (await thumbs.count() > 1) {

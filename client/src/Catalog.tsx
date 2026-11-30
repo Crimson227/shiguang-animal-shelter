@@ -95,7 +95,7 @@ function CatalogView({ role = null, returningFromAnimal = false }: { role?: Cata
     <main id="catalog-list" tabIndex={-1} className="catalog-main" aria-busy={loading}>
       <div className="catalog-filterbar" ref={listStartRef}>
         <div className="catalog-heading">
-          <h2>等一次相遇。</h2>
+          <h2>等一次相遇</h2>
           <div className="catalog-summary"><strong>正在等待一个家</strong><span role="status">{error ? '列表暂时无法更新' : loading ? '正在加载…' : `共 ${catalog.total} 只 · 第 ${catalog.page}/${catalog.pageCount} 页`}</span></div>
         </div>
         <div className="catalog-toolbar">
@@ -143,7 +143,7 @@ function CatalogView({ role = null, returningFromAnimal = false }: { role?: Cata
       {hasLoaded && !loading && !error && catalog.total === 0 && <div className="empty"><PawPrint size={35} weight="duotone" /><strong>没有找到符合条件的动物</strong><p>换个名字或筛选条件再看看。</p></div>}
       {hasLoaded && !error && catalog.pageCount > 1 && <nav className="catalog-pagination" aria-label="动物列表分页"><button type="button" onClick={() => goToPage(catalog.page - 1)} disabled={loading || catalog.page === 1}>上一页</button><div>{Array.from({ length: catalog.pageCount }, (_, index) => index + 1).map(number => <button type="button" key={number} disabled={loading} className={number === catalog.page ? 'active' : ''} aria-current={number === catalog.page ? 'page' : undefined} onClick={() => goToPage(number)}>{number}</button>)}</div><button type="button" onClick={() => goToPage(catalog.page + 1)} disabled={loading || catalog.page === catalog.pageCount}>下一页</button></nav>}
     </main>
-    <section className="c-responsibility"><h2>一时的心动，<br />长久的责任。</h2><div><p>先了解它的性格与照护需要，也想一想未来的生活。</p><p>和家人确认陪伴时间、居住条件与日常安排。真实领养需要申请、工作人员沟通、审核与办理。</p></div></section>
+    <section className="c-responsibility"><h2>一时的心动，<br />长久的责任</h2><div><p>先了解它的性格与照护需要，也想一想未来的生活。</p><p>和家人确认陪伴时间、居住条件与日常安排。真实领养需要申请、工作人员沟通、审核与办理。</p></div></section>
     <footer className="c-footer"><div><p>每一个小生命，<br />都值得好好相伴。</p><nav aria-label="页尾导航"><Link to="/guide">领养须知 <ArrowUpRight size={16}/></Link><a href="#catalog-list">领养档案 <ArrowUpRight size={16} /></a><Link to="/member">{role === 'member' ? '我的领养' : '领养人登录'} <ArrowUpRight size={16} /></Link><Link to={role === 'admin' ? '/' : '/login'}>{role === 'admin' ? '返回工作台' : '管理登录'} <ArrowUpRight size={16} /></Link></nav></div><LivingSignature reduced={reduced} /><div className="c-footer-settings"><small>用记录守护每一个生命。</small><button type="button" aria-pressed={reduced} onClick={() => setReduced(!reduced)}>{reduced ? '动效：精简' : '动效：完整'}</button></div></footer>
   </div>
 }

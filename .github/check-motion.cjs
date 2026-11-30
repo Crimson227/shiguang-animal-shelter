@@ -48,16 +48,12 @@ module.exports = async function checkMotion(page) {
     await movingFrames(page, page.locator('.public-animal-action :is(.metal-fx-root, .metal-fx-fallback)'), 'Metal ring');
   });
 
-  await check('Gallery wave', async () => {
+  await check('Gallery navigation', async () => {
     const next = page.locator('.gallery-thumbs button').nth(1);
-    await next.waitFor();
-    const image = page.locator('.gallery-frame img');
-    await image.scrollIntoViewIfNeeded();
-    await page.evaluate(async src => {
-      const img = new Image(); img.src = src; await img.decode();
-    }, await next.locator('img').getAttribute('src'));
-    await next.evaluate(button => button.click());
-    await movingFrames(page, page.locator('.gallery-frame'), 'Gallery wave', 4);
+    const expected = await next.locator('img').getAttribute('src');
+    await next.click();
+    assert.equal(await page.locator('.gallery-frame img').getAttribute('src'), expected);
+    assert.equal(await page.locator('.animal-gallery-view canvas').count(), 0);
     await next.press('ArrowLeft');
     assert.equal(await page.locator('.gallery-thumbs button').first().getAttribute('aria-pressed'), 'true');
   });

@@ -69,7 +69,7 @@ export default function PublicAnimal({ id }:{ id:number }) {
         <p className="public-animal-photo-note">慢慢了解，<br/>好好相伴。</p>
       </div>
       <div className="public-animal-info">
-        <h1 ref={titleRef}>{animal.animalName}<span>。</span></h1>
+        <h1 ref={titleRef}>{animal.animalName}</h1>
         <div className="animal-shortlist-actions"><SaveAnimal id={animal.animalID} name={animal.animalName}/><Link to="/shortlist">心仪名单与对比（{ids.length}）<ArrowUpRight size={16}/></Link></div>
         <div className="public-animal-record"><span>等待领养</span><span>动物档案 #{animal.animalID}</span></div>
         <p className="public-animal-lead">每一段相遇，都从认真了解彼此开始。</p>
@@ -81,7 +81,7 @@ export default function PublicAnimal({ id }:{ id:number }) {
         <Link className="application-guide-link" to={`/guide?animal=${animal.animalID}#prepare`}>领养前，读一读相伴手册 <ArrowUpRight size={17}/></Link><div className="public-animal-action" ref={actionRef}><Link to={`/member/apply/${animal.animalID}`}>申请领养 {animal.animalName}{reduced ? <ArrowRight size={20}/> : <MetalFx variant="circle" preset="gold" theme="light" strength={0.7}><span className="shelter-apply-seal" aria-hidden="true"><ArrowRight size={20}/></span></MetalFx>}</Link><p>先认真了解，再决定是否相伴。</p></div>
       </div>
     </main> : <main className="public-animal-state" id="animal-content" tabIndex={-1} aria-busy={!error}>
-      <h1>{error ? <>这份档案，<br/>暂时无法打开。</> : <>正在翻开<br/>它的档案。</>}</h1>
+      <h1>{error ? <>这份档案，<br/>暂时无法打开</> : <>正在翻开<br/>它的档案</>}</h1>
       {error ? <><p role="alert">{error}</p><div className="public-animal-state-actions"><button type="button" onClick={() => setRetryKey(key => key+1)}>重新读取<ArrowRight size={18}/></button><Link to={listLocation}>返回待领养名单</Link></div></> : <p role="status"><WaitOrb />正在读取动物档案…</p>}
     </main>}
     <footer className="public-animal-footer"><span>拾光守护 · 让相遇成为相伴</span><Link to="/catalog">认识更多待领养伙伴<ArrowUpRight size={17}/></Link></footer>
