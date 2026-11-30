@@ -21,10 +21,18 @@ module.exports = async function checkMotion(page) {
   await check('Border beam', async () => {
     const save = page.locator('.save-animal[aria-pressed="false"]').first();
     const name = await save.getAttribute('aria-label');
-    const button = page.locator('.save-animal').filter({ hasText: '已心仪' });
+    await save.scrollIntoViewIfNeeded();
+    const clip = await save.boundingBox();
     await save.click();
-    const flash = button.filter({ has: page.locator('.shelter-save-flash') });
-    await movingFrames(page, flash, 'Border beam', 3);
+    const flash = page.locator('.shelter-save-flash');
+    await flash.waitFor({ state: 'attached' });
+    const frames = new Set();
+    for (let i = 0; i < 3; i++) {
+      frames.add((await page.screenshot({ clip })).toString('base64'));
+      await page.waitForTimeout(80);
+    }
+    console.log('MOTION Border beam', frames.size + '/3 distinct screenshots');
+    assert.ok(frames.size > 1, 'Border beam stayed visually static');
     await page.locator('.shelter-save-flash').waitFor({ state: 'detached' });
     assert.ok(name);
   });
