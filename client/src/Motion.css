@@ -138,3 +138,31 @@ input:not([type='checkbox']), select, textarea { transition: border-color 140ms 
   }
   :root:not([data-motion='full']) .nav-item::before { transition-duration: .01ms !important; }
 }
+
+.shelter-orb { display:inline-flex; vertical-align:middle; margin-inline-end:.5em; pointer-events:none }
+.shelter-assistant-cat { display:inline-flex; pointer-events:none }
+.save-animal { position:relative }
+.shelter-save-flash, .shelter-save-flash > [data-beam], .shelter-beam-surface { position:absolute !important; inset:0; display:block; pointer-events:none }
+.shelter-apply-seal { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#833425 }
+.c-editorial .catalog-chips.shelter-species { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,64px); gap:0 }
+.c-editorial .shelter-species button { z-index:1; min-height:44px; padding:8px 0 }
+.shelter-filter-track { position:absolute; inset:50% auto auto 0; width:192px; height:36px; transform:translateY(-50%); pointer-events:none }
+.shelter-filter-track > * { display:grid; width:100%; height:100% }
+.shelter-filter-track > * > div { grid-area:1 / 1; align-self:center; justify-self:start }
+.shelter-filter-pill { display:block; width:64px; height:36px; border-radius:18px; background:#e6ab60 }
+.c-editorial .shelter-species button.selected { font-weight:700; text-decoration:underline; text-underline-offset:4px }
+
+.shelter-filter-drop { display:block; margin-left:18px; width:28px; height:28px; border-radius:50%; background:#e6ab60 }
+
+.metal-fx-fallback .shelter-apply-seal { position: relative }
+.metal-fx-fallback .shelter-apply-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(#945922, #fff3ba, #a66628, #ffe39c, #945922);
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+  animation: shelter-metal-glint 2.4s linear infinite;
+}
+@keyframes shelter-metal-glint { to { transform: rotate(1turn) } }

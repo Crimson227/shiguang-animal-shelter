@@ -60,7 +60,7 @@ export default function CatalogHero({ role, reduced }: Props) {
         <Link to={role === 'admin' ? '/' : '/login'}>{role === 'admin' ? '返回工作台' : '管理登录'}</Link>
       </nav></div>
     </header>
-    <h1 id="c-hero-title" aria-label="生活，多一个你。"><span className="c-title-line">生活，<PeekCompanion pet="terrier" reduced={reduced} className="hero-companion" delay={400} /></span><span className="c-title-line">多一个<span className="c-title-you">你</span>。</span></h1>
+    <h1 id="c-hero-title" aria-label="生活，多一个你"><span className="c-title-line">生活，<PeekCompanion pet="terrier" reduced={reduced} className="hero-companion" delay={400} /></span><span className="c-title-line">多一个<span className="c-title-you">你</span></span></h1>
     <p className="c-introduction">领养，不只是给它一个家，<br />也是让生活，多了一份温柔的陪伴。</p>
     <Link className="c-primary" to="/match">寻找我的伙伴 <ArrowRight size={23} /></Link>
     <div className="c-photo c-cat"><div className="c-photo-life c-idle"><img src="/catalog-c/hero-cat.webp" alt="阳光下的虎斑猫" width="1575" height="998" /></div></div>

@@ -20,6 +20,32 @@ async function main() {
     }
 
     await page.goto('/catalog');
+    const pageErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    const cats = page.getByRole('button', { name: '猫', exact: true });
+    const pill = page.locator('.shelter-filter-pill');
+    const firstPosition = await pill.boundingBox();
+    assert.ok(firstPosition);
+    await cats.click();
+    await page.waitForFunction(initial => {
+      const pill = document.querySelector('.shelter-filter-pill');
+      const selected = document.querySelector('.shelter-species [aria-pressed="true"]');
+      if (!pill || !selected) return false;
+      const box = pill.getBoundingClientRect();
+      return box.x - initial > 120 && Math.abs(box.x - selected.getBoundingClientRect().x) < 2;
+    }, firstPosition.x);
+    await page.waitForURL(url => url.searchParams.get('species') === 'Feline');
+    await page.locator('#catalog-list[aria-busy="false"]').waitFor();
+    assert.equal(await cats.getAttribute('aria-pressed'), 'true');
+    const save = page.locator('.save-animal').first();
+    await save.click();
+    await page.locator('.shelter-save-flash').first().waitFor({ state: 'attached' });
+    assert.equal(await save.getAttribute('aria-pressed'), 'true');
+    await save.click();
+    await page.getByRole('button', { name: '动效：完整' }).click();
+    assert.equal(await page.locator('.shelter-filter-track').count(), 0);
+    await page.getByRole('button', { name: '动效：精简' }).click();
+    await page.locator('.shelter-filter-track').waitFor();
     const animalLink = page.locator('a.catalog-detail').first();
     await animalLink.waitFor();
     const href = await animalLink.getAttribute('href');
@@ -29,7 +55,18 @@ async function main() {
     await page.waitForURL(new URL(href, baseURL).href);
     const title = page.locator('h1').filter({ hasText: animal.animalName });
     await title.waitFor();
-    assert.equal((await title.textContent()).trim(), animal.animalName + '。');
+    assert.equal((await title.textContent()).trim(), animal.animalName);
+    await page.locator('.shelter-apply-seal').waitFor();
+    const thumbs = page.locator('.gallery-thumbs button');
+    if (await thumbs.count() > 1) {
+      await thumbs.nth(1).click();
+      assert.equal(await thumbs.nth(1).getAttribute('aria-pressed'), 'true');
+      await thumbs.nth(1).press('ArrowLeft');
+      assert.equal(await thumbs.first().getAttribute('aria-pressed'), 'true');
+    }
+    await page.goto('/assistant');
+    await page.locator('.shelter-assistant-cat canvas').first().waitFor();
+    assert.deepEqual(pageErrors, []);
     const detail = await (await api.get('/api' + href)).json();
     assert.ok(detail.description && detail.restrictions);
     const posts = await (await api.get('/api/community/posts')).json();
@@ -42,6 +79,7 @@ async function main() {
     await page.locator('#admin-sidebar').waitFor();
     assert.equal((await (await api.get('/api/session')).json()).role, 'admin');
 
+    if (process.env.CHECK_RESTART !== '1') await require('./check-motion.cjs')(page);
     const before = await (await api.get('/api/admin/backups')).json();
     assert.equal(before.encryption.ready, true);
     if (process.env.CHECK_RESTART === '1') {
