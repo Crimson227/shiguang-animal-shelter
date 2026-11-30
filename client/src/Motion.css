@@ -144,9 +144,12 @@ input:not([type='checkbox']), select, textarea { transition: border-color 140ms 
 .save-animal { position:relative }
 .shelter-save-flash, .shelter-save-flash > *, .shelter-beam-surface { position:absolute !important; inset:0; display:block; pointer-events:none }
 .shelter-apply-seal { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#833425 }
-.c-editorial .catalog-chips.shelter-species { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,52px); gap:0 }
+.c-editorial .catalog-chips.shelter-species { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,64px); gap:0 }
 .c-editorial .shelter-species button { z-index:1; min-height:44px; padding:8px 0 }
-.shelter-filter-track { position:absolute; inset:50% auto auto 0; width:52px; height:34px; transform:translateY(-50%); pointer-events:none }
-.shelter-filter-track > * { width:52px; height:34px }
-.shelter-filter-pill { display:block; width:52px; height:34px; border-radius:20px; background:#edd8b5 }
+.shelter-filter-track { position:absolute; inset:50% auto auto 0; width:192px; height:36px; transform:translateY(-50%); pointer-events:none }
+.shelter-filter-track > * { display:grid; width:100%; height:100% }
+.shelter-filter-track > * > div { grid-area:1 / 1; align-self:center; justify-self:start }
+.shelter-filter-pill { display:block; width:64px; height:36px; border-radius:18px; background:#e6ab60 }
 .c-editorial .shelter-species button.selected { font-weight:700; text-decoration:underline; text-underline-offset:4px }
+
+.shelter-filter-drop { display:block; margin-left:18px; width:28px; height:28px; border-radius:50%; background:#e6ab60 }

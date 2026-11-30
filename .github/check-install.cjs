@@ -23,7 +23,17 @@ async function main() {
     const pageErrors = [];
     page.on('pageerror', error => pageErrors.push(error.message));
     const cats = page.getByRole('button', { name: '猫', exact: true });
+    const pill = page.locator('.shelter-filter-pill');
+    const firstPosition = await pill.boundingBox();
+    assert.ok(firstPosition);
     await cats.click();
+    await page.waitForFunction(initial => {
+      const pill = document.querySelector('.shelter-filter-pill');
+      const selected = document.querySelector('.shelter-species [aria-pressed="true"]');
+      if (!pill || !selected) return false;
+      const box = pill.getBoundingClientRect();
+      return box.x - initial > 120 && Math.abs(box.x - selected.getBoundingClientRect().x) < 2;
+    }, firstPosition.x);
     await page.waitForURL(url => url.searchParams.get('species') === 'Feline');
     await page.locator('#catalog-list[aria-busy="false"]').waitFor();
     assert.equal(await cats.getAttribute('aria-pressed'), 'true');

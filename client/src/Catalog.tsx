@@ -33,6 +33,7 @@ function CatalogView({ role = null, returningFromAnimal = false }: { role?: Cata
     if (window.location.search===location.search) setSearchInput(search)
   }, [search, location.search])
   const species = params.get('species') || 'all'
+  const filterOffset = Math.max(0, ['all', 'Canine', 'Feline'].indexOf(species)) * 64
   const size = params.get('size') || 'all'
   const requestedPage = Number(params.get('page'))
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1
@@ -110,7 +111,16 @@ function CatalogView({ role = null, returningFromAnimal = false }: { role?: Cata
       </div>
       <div className="catalog-filterrow">
         <div className="catalog-chips shelter-species" aria-label="按动物种类筛选">
-          {!reduced && <div className="shelter-filter-track" aria-hidden="true"><Liquid fill="#edd8b5"><Liquid.Item effect="move" x={Math.max(0, ['all','Canine','Feline'].indexOf(species)) * 52} y={0}><span className="shelter-filter-pill" /></Liquid.Item></Liquid></div>}
+          {!reduced && <div className="shelter-filter-track" aria-hidden="true">
+            <Liquid fill="#e6ab60" blur={6} contrast={20}>
+              <Liquid.Item x={filterOffset} y={0} transition="bouncy">
+                <span className="shelter-filter-pill" />
+              </Liquid.Item>
+              <Liquid.Item x={filterOffset} y={0} transition="bouncy" delay={85}>
+                <span className="shelter-filter-drop" />
+              </Liquid.Item>
+            </Liquid>
+          </div>}
           {[['all','全部'],['Canine','犬'],['Feline','猫']].map(([value,label]) => <button key={value} type="button" className={species === value ? 'selected' : ''} aria-pressed={species === value} onClick={() => updateFilters({species:value,page:'1'})}>{label}</button>)}
         </div>
         <select aria-label="筛选体型" value={size} onChange={event => updateFilters({size:event.target.value,page:'1'})}><option value="all">所有体型</option><option value="小型">小型</option><option value="中型">中型</option><option value="大型">大型</option></select>
