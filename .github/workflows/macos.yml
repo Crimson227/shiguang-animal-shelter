@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    paths: ['client/**']
+    paths: ['client/**', '.github/check-install.cjs']
   workflow_dispatch:
 
 permissions:
@@ -25,11 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: 核对 npm 已发布版本
-        run: |
-          for pkg in border-beam thinking-orbs liquid-gooey metal-fx bot-avatars distortion-waves; do
-            npm view "$pkg" name version dist.integrity --json || true
-          done
       - name: 安装 MySQL 8.4 与浏览器测试工具
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'

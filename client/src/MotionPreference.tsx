@@ -6,7 +6,11 @@ const preferenceKey = 'shiguang-motion'
 
 export function MotionPreferenceProvider({ children }: { children: ReactNode }) {
   const [reduced, setReduced] = useState(() => {
-    try { return localStorage.getItem(preferenceKey) === 'reduce' } catch { return false }
+    const systemReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    try {
+      const saved = localStorage.getItem(preferenceKey)
+      return saved === 'reduce' || (saved !== 'full' && systemReduced)
+    } catch { return systemReduced }
   })
   useLayoutEffect(() => {
     document.documentElement.dataset.motion = reduced ? 'reduce' : 'full'
